@@ -181,24 +181,60 @@ Run: `cd frontend && npm test`
 
 27. **Update `.ai/data-model.md`** — Already created during Phase 2. Review and update if any conventions changed during implementation.
 
-## Phase 9: Verification
+## Phase 9: E2E Tests (Playwright)
+
+Automated E2E tests replacing the manual integration tests. Tests the full stack: browser → frontend → backend → PostgreSQL.
+
+### Setup
+
+28. **Create root `package.json`** — E2E deps: `@playwright/test@1.48.2` (pinned for Node 18.12), `pg` (DB cleanup). Scripts: `test:e2e`, `test:e2e:headed`.
+
+29. **Run `npm install && npx playwright install chromium`** — Chromium only, minimal.
+
+30. **Create `playwright.config.ts`** (root):
+    - `testDir: './e2e'`, `fullyParallel: false`, `workers: 1` (serial — shared DB)
+    - `globalSetup: './e2e/global-setup.ts'`
+    - `baseURL: 'http://localhost:3000'`
+    - `screenshot` + `trace`: only on failure
+    - Two webServers (both `reuseExistingServer: false`):
+      - Backend: `DATABASE_URL=postgresql://LTIdbUser:...@localhost:5432/LTIdb_test cd backend && npm run dev` (port 3010)
+      - Frontend: `cd frontend && npm start` (port 3000)
+    - Note: dev and E2E cannot run simultaneously (same ports, CRA proxy hardcoded to 3010)
+
+31. **Create `e2e/global-setup.ts`** — Connects to PostgreSQL `postgres` DB via `pg`, creates `LTIdb_test` if not exists, runs `cd backend && DATABASE_URL=...LTIdb_test npx prisma migrate deploy`. Runs once before all tests.
+
+32. **Create `e2e/fixtures/sample.pdf`** — Minimal valid PDF (~120 bytes) for upload tests.
+
+33. **Create `e2e/add-candidate.spec.ts`** — `beforeEach` truncates `CandidateResume` + `Candidate` in LTIdb_test via `pg`. Accessibility-first selectors (`getByLabel`, `getByRole`).
+
+    Tests:
+    - Home page → "Add Candidate" link → navigates to `/add-candidate` (AC1)
+    - Required fields only → success banner + form reset (AC2, AC5)
+    - All fields + PDF upload → success (AC2, AC4, AC5)
+    - Empty required fields → validation errors (AC3)
+    - Invalid email → email error (AC3)
+    - Duplicate email → "already exists" server error (AC6)
+    - Invalid file type → file type error (AC4)
+
+34. **Append to `.gitignore`** — `/test-results`, `/playwright-report`, `/playwright/.cache`
+
+### Test database isolation
+- Separate `LTIdb_test` database in the same PostgreSQL container. Dev DB `LTIdb` never touched.
+- Backend started with `DATABASE_URL` env var → overrides Prisma's `.env` parsing (verified).
+- `reuseExistingServer: false` → cannot accidentally reuse dev server connected to dev DB.
+
+## Phase 10: Verification
 
 ### Automated
 ```bash
-cd backend && npm test
-cd frontend && npm test
+cd backend && npm test                 # 7 candidate tests (mocked Prisma)
+cd frontend && npm test                # 6 component tests
+cd . && npm run test:e2e               # 7 E2E tests (real DB: LTIdb_test)
 ```
 
-### Manual integration test
-1. `docker-compose up -d` (start PostgreSQL)
-2. `cd backend && npx prisma migrate dev && npm run dev`
-3. `cd frontend && npm start`
-4. Open `http://localhost:3000` → see "Add Candidate" button on home page
-5. Click through → fill form → submit → see success message
-6. Submit again with same email → see duplicate error
-7. Submit with missing fields → see validation errors
-8. Upload a .txt file → see file type error
-9. Check `http://localhost:3010/api-docs` → Swagger UI shows the endpoint
+### Manual checks
+1. After E2E run: verify `LTIdb_test` has data, `LTIdb` (dev) is unchanged
+2. Check `http://localhost:3010/api-docs` → Swagger UI shows the endpoint
 
 ### Verify decision docs
 Confirm `.ai/add_candidate.md`, `.ai/backend.md`, `.ai/frontend.md`, `.ai/data-model.md` are up to date.

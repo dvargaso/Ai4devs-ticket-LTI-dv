@@ -27,7 +27,10 @@
       "Bash(psql -h localhost -U LTIdbUser -d LTIdb -c 'SELECT id, \"firstName\", \"lastName\", email FROM \"Candidate\" ORDER BY id;')",
       "Bash(psql -h localhost -U LTIdbUser -d LTIdb -c 'SELECT id, \"candidateId\", filename, \"mimeType\", length\\(data\\) as bytes FROM \"CandidateResume\";')",
       "Bash(pkill -f \"ts-node-dev\")",
-      "Bash(rm -f /tmp/resume.pdf /tmp/bad.txt /tmp/big.pdf)"
+      "Bash(rm -f /tmp/resume.pdf /tmp/bad.txt /tmp/big.pdf)",
+      "Bash(node:*)",
+      "Bash(npx dotenv:*)",
+      "Bash(npx playwright:*)"
     ]
   }
 }
