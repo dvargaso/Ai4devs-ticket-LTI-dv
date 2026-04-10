@@ -1,3 +1,5 @@
+process.env.NODE_ENV = 'test';
+
 module.exports = {
   roots: ['<rootDir>/src'],
   transform: {

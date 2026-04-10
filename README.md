@@ -76,7 +76,7 @@ Install Docker on your machine if you haven't done so already. You can download 
 Navigate to the root directory of the project in your terminal.
 Run the following command to start the Docker container:
 ```
-docker-compose up -d
+docker compose up -d
 ```
 This will start a PostgreSQL database in a Docker container. The -d flag runs the container in detached mode, meaning it runs in the background.
 
@@ -91,7 +91,7 @@ Please replace User, Password, and Database with the actual user, password, and 
 
 To stop the Docker container, run the following command:
 ```
-docker-compose down
+docker compose down
 ```
 
 # LTI - Sistema de Seguimiento de Talento  | ES

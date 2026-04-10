@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd /Users/danielvargas/repos/lidr/Ai4devs-ticket-LTI-dv/.ai/add_candidate.md)",
+      "Bash(ls /Users/danielvargas/repos/lidr/Ai4devs-ticket-LTI-dv/backend/node_modules/@types/swagger*)",
+      "Bash(PGPASSWORD=D1ymf8wyQEGthFR1E9xhCq psql:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:3010/)",
+      "Bash(curl -s -X POST http://localhost:3010/api/candidates -F firstName=John -F lastName=Doe -F email=john@example.com -F phone=+1234567890)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:3010/api/candidates -F firstName=Jane -F lastName=Doe -F email=john@example.com -F phone=+9876543210)",
+      "Bash(curl -s -X POST http://localhost:3010/api/candidates -F firstName=Jane)",
+      "Bash(curl -s -X POST http://localhost:3010/api/candidates -F firstName=Jane -F lastName=Doe -F email=not-an-email -F phone=+1234567890)",
+      "Bash(curl:*)",
+      "Bash(pkill -f \"ts-node-dev.*src/index.ts\")",
+      "Bash(rm -f /tmp/test-resume.pdf /tmp/test.txt /tmp/big-resume.pdf)",
+      "Bash(npx jest:*)",
+      "Bash(npm info:*)",
+      "Bash(npm ls:*)",
+      "Bash(pkill -f \"react-scripts start\")",
+      "Bash(PORT=3001 npx react-scripts start)",
+      "Bash(lsof -ti:3010)",
+      "Bash(xargs kill:*)",
+      "Bash(lsof -ti:3000)",
+      "Bash(PORT=3000 npx react-scripts start)",
+      "Bash(psql -h localhost -U LTIdbUser -d LTIdb -c 'SELECT id, \"firstName\", \"lastName\", email FROM \"Candidate\" ORDER BY id;')",
+      "Bash(psql -h localhost -U LTIdbUser -d LTIdb -c 'SELECT id, \"candidateId\", filename, \"mimeType\", length\\(data\\) as bytes FROM \"CandidateResume\";')",
+      "Bash(pkill -f \"ts-node-dev\")",
+      "Bash(rm -f /tmp/resume.pdf /tmp/bad.txt /tmp/big.pdf)"
+    ]
+  }
+}
