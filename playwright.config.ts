@@ -1,7 +1,10 @@
 import { defineConfig } from '@playwright/test';
+import dotenv from 'dotenv';
+import path from 'path';
 
-const TEST_DB_URL =
-  'postgresql://LTIdbUser:D1ymf8wyQEGthFR1E9xhCq@localhost:5432/LTIdb_test';
+dotenv.config({ path: path.resolve(__dirname, 'e2e', '.env') });
+
+const TEST_DB_URL = process.env.TEST_DB_URL!;
 
 export default defineConfig({
   testDir: './e2e',

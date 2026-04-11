@@ -1,10 +1,12 @@
 import { Client } from 'pg';
 import { execSync } from 'child_process';
+import dotenv from 'dotenv';
+import path from 'path';
 
-const ADMIN_DB_URL =
-  'postgresql://LTIdbUser:D1ymf8wyQEGthFR1E9xhCq@localhost:5432/postgres';
-const TEST_DB_URL =
-  'postgresql://LTIdbUser:D1ymf8wyQEGthFR1E9xhCq@localhost:5432/LTIdb_test';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+const ADMIN_DB_URL = process.env.ADMIN_DB_URL!;
+const TEST_DB_URL = process.env.TEST_DB_URL!;
 
 async function globalSetup() {
   const client = new Client({ connectionString: ADMIN_DB_URL });

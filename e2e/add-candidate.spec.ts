@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 import { Client } from 'pg';
 import path from 'path';
+import dotenv from 'dotenv';
 
-const TEST_DB_URL =
-  'postgresql://LTIdbUser:D1ymf8wyQEGthFR1E9xhCq@localhost:5432/LTIdb_test';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+const TEST_DB_URL = process.env.TEST_DB_URL!;
 
 async function cleanDB() {
   const client = new Client({ connectionString: TEST_DB_URL });

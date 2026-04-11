@@ -1,7 +1,7 @@
 # Ignore in all directories
 **/.DS_Store
-#**/.env
-**/.env.example
+**/.env
+!**/.env.example
 **/node_modules
 **/prompts_master.md
 
@@ -30,5 +30,7 @@ yarn-error.log*
 /playwright-report
 /playwright/.cache
 
-# .env
+# Local settings
+.claude/settings.local.json
+
 
